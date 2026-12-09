@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dahmounitest</title>
+  
+  <!-- Chargement de la police Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+/*#BLOC:css:_*/
+    * {
+      box-sizing: border-box;
+    }
+/*#FIN:css:_*/
+/*#BLOC:css:body*/
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+/*#FIN:css:body*/
+/*#BLOC:css:.oval-frame*/
+    /* Cadre ovale vertical (pour Décès) */
+    .oval-frame {
+      width: 110px;
+      height: 150px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #d4af37;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9), inset 0 0 12px rgba(0, 0, 0, 0.8);
+    }
+/*#FIN:css:.oval-frame*/
+/*#BLOC:css:.gold-ribbon*/
+    /* Ruban doré incliné (pour Décès) */
+    .gold-ribbon {
+      position: absolute;
+      top: 15px;
+      right: -28px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+      width: 110px;
+      height: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+      z-index: 20;
+    }
+/*#FIN:css:.gold-ribbon*/
+/*#BLOC:css:.arabic-text*/
+    .arabic-text {
+      font-family: 'Cairo', sans-serif !important;
+      letter-spacing: 0px !important;
+      word-spacing: normal !important;
+      direction: rtl !important;
+      text-align: center;
+    }
+/*#FIN:css:.arabic-text*/
+/*#BLOC:css:.menu-card*/
+    /* Menu Cards (Admin) */
+    .menu-card {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #1a1a1a;
+      border: 1px solid #3f3f3f;
+      border-radius: 1.5rem;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    }
+/*#FIN:css:.menu-card*/
+/*#BLOC:css:.menu-card:hover*/
+    .menu-card:hover {
+      transform: scale(1.02);
+      border-color: #d4af37;
+      background: #222;
+    }
+/*#FIN:css:.menu-card:hover*/
+/*#BLOC:css:.menu-card:active*/
+    .menu-card:active {
+      transform: scale(0.97);
+    }
+/*#FIN:css:.menu-card:active*/
+/*#BLOC:css:.menu-icon*/
+    .menu-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 0.5rem;
+      color: #d4af37;
+    }
+/*#FIN:css:.menu-icon*/
+/*#BLOC:css:.posts-card*/
+    /* Carte Posts (ratio 4:3) */
+    .posts-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background-color: #0a0a0a;
+    }
+/*#FIN:css:.posts-card*/
+/*#BLOC:css:.posts-card_.posts-bg-img*/
+    .posts-card .posts-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+/*#FIN:css:.posts-card_.posts-bg-img*/
+/*#BLOC:css:.posts-card_.overlay*/
+    .posts-card .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 25%, transparent 50%);
+      z-index: 2;
+      pointer-events: none;
+    }
+/*#FIN:css:.posts-card_.overlay*/
+/*#BLOC:css:.posts-card_.content*/
+    .posts-card .content {
+      position: absolute;
+      bottom: 3.2rem;
+      left: 0;
+      right: 0;
+      padding: 0 0.75rem 0.2rem;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: right;
+      direction: rtl;
+    }
+/*#FIN:css:.posts-card_.content*/
+/*#BLOC:css:.posts-card_.content_.main-title*/
+    .posts-card .content .main-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+      line-height: 1.3;
+      word-break: break-word;
+      max-width: 100%;
+      padding-left: 0.25rem;
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      text-align: right;
+    }
+/*#FIN:css:.posts-card_.content_.main-title*/
+/*#BLOC:css:.posts-card_.content_.sub-title*/
+    .posts-card .content .sub-title {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #d4af37;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+      opacity: 0.95;
+      word-break: break-word;
+      margin-top: 0.1rem;
+      padding-left: 0.25rem;
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      text-align: right;
+    }
+/*#FIN:css:.posts-card_.content_.sub-title*/
+/*#BLOC:css:.posts-card_.signature*/
+    .posts-card .signature {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.05rem 0 0.85rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(2px);
+    }
+/*#FIN:css:.posts-card_.signature*/
+/*#BLOC:css:.posts-card_.signature_img*/
+    .posts-card .signature img {
+      height: 26px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(1.1);
+      margin-bottom: -0.2rem;
+    }
+/*#FIN:css:.posts-card_.signature_img*/
+/*#BLOC:css:.posts-card_.signature_.signature-text*/
+    .posts-card .signature .signature-text {
+      font-family: 'Cairo', sans-serif !important;
+      letter-spacing: 0px !important;
+      word-spacing: normal !important;
+      direction: rtl !important;
+      text-align: center;
+      font-size: 0.55rem;
+      color: #d4af37;
+      font-weight: 600;
+      margin-top: 0;
+      line-height: 1.2;
+    }
+/*#FIN:css:.posts-card_.signature_.signature-text*/
+/*#BLOC:css:.video-card*/
+    /* Carte Vidéo (ratio 16:9) */
+    .video-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background-color: #0a0a0a;
+    }
+    .video-card .video-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+    .video-card .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 35%, transparent 60%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .video-card .content {
+      position: absolute;
+      bottom: 3.6rem;
+      left: 0;
+      right: 0;
+      padding: 0 0.75rem;
+      z-index: 3;
+      text-align: right;
+      direction: rtl;
+      font-family: 'Cairo', sans-serif;
+    }
+    .video-card .content .main-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .video-card .content .sub-title {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #d4af37;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+      margin-top: 0.1rem;
+      word-break: break-word;
+    }
+    .video-card .signature {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.05rem 0 0.5rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      background: rgba(0,0,0,0.35);
+    }
+    .video-card .signature img {
+      height: 22px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: -0.2rem;
+    }
+    .video-card .signature span {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.5rem;
+      color: #d4af37;
+      font-weight: 600;
+    }
+    .video-loader-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #27272a;
+      overflow: hidden;
+    }
+    .video-loader-bar > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b38728, #fcf6ba, #d4af37);
+      transition: width 0.2s linear;
+    }
+    @keyframes video-spin {
+      to { transform: rotate(360deg); }
+    }
+    .video-spinner {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid rgba(212, 175, 55, 0.2);
+      border-top-color: #d4af37;
+      animation: video-spin 0.9s linear infinite;
+    }
+/*#FIN:css:.video-card*/
+/*#BLOC:css:.admin-btn*/
+    /* Public page */
+    .admin-btn {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 100;
+      background: rgba(26,26,26,0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid #3f3f3f;
+      color: #d4af37;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Cairo', sans-serif;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+/*#FIN:css:.admin-btn*/
+/*#BLOC:css:.admin-btn:hover*/
+    .admin-btn:hover {
+      background: rgba(40,40,40,0.95);
+      border-color: #d4af37;
+      transform: scale(1.05);
+    }
+/*#FIN:css:.admin-btn:hover*/
+</style>
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+  <link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Dahmounitest">
+<meta name="twitter:title" content="Dahmounitest">
+<meta name="application-name" content="Dahmounitest">
+<meta name="apple-mobile-web-app-title" content="Dahmounitest">
+<meta name="description" content="Ville de dahmouni">
+<meta property="og:description" content="Ville de dahmouni">
+<meta name="twitter:description" content="Ville de dahmouni">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon.png">
+<meta property="og:image" content="https://mekeirish.github.io/Dahmouni/icon.png">
+<meta name="twitter:image" content="https://mekeirish.github.io/Dahmouni/icon.png">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://mekeirish.github.io/Dahmouni/">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-640x1136.png">
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col items-center justify-start p-4" dir="ltr">
+<!--#BLOC:interface-->
+<!-- ==================== PAGE PUBLIQUE (principale) ==================== -->
+  <div id="mainPage" class="flex flex-col items-center justify-center min-h-[80vh] w-full space-y-6 relative">
+    <!-- Bouton Admin en haut à droite -->
+    <button id="adminToggleBtn" class="admin-btn">👑 Admin</button>
+    
+    <div class="text-center max-w-md mx-auto px-4">
+      <!-- Logo centré 40px -->
+      <img src="https://i.ibb.co/cpsG8Zw/1000125126-remove-bg-io.png" alt="Logo" class="w-auto h-10 mx-auto mb-2">
+      <!-- Nouveau titre -->
+      <h1 class="text-4xl font-extrabold text-amber-400 tracking-wider">مدينة الدحموني</h1>
+      <p class="text-zinc-400 text-lg mt-4 leading-relaxed">
+        مرحباً بك في منصة الدحموني الرسمية
+      </p>
+      <p class="text-zinc-500 text-sm mt-2">
+        الموقع الرسمي لمدينة الدحموني – تابع آخر الأخبار والإعلانات
+      </p>
+    </div>
+
+    <!-- Élément décoratif -->
+    <div class="w-16 h-1 bg-gradient-to-r from-amber-400/20 to-amber-400/60 rounded-full mt-4"></div>
+    <p class="text-zinc-600 text-xs mt-6">© 2026 مدينة الدحموني – جميع الحقوق محفوظة</p>
+  </div>
+
+  <!-- ==================== PANNEAU ADMIN (dashboard) ==================== -->
+  <div id="adminDashboard" class="hidden flex flex-col items-center justify-start w-full space-y-6 p-4" style="min-height: 80vh;">
+    <!-- Barre de retour vers la page publique -->
+    <div class="w-full max-w-[320px] flex justify-start">
+      <button id="backToMainBtn" class="flex items-center gap-2 text-zinc-400 hover:text-zinc-100 transition text-sm font-medium bg-zinc-900/80 px-4 py-2 rounded-xl border border-zinc-800">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12H3M15 6l-6 6 6 6" />
+        </svg>
+        العودة
+      </button>
+    </div>
+
+    <div class="text-center">
+      <h1 class="text-3xl font-extrabold text-amber-400 tracking-wider">لوحة التحكم</h1>
+      <p class="text-zinc-400 text-sm mt-1">إدارة المحتوى</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 max-w-[320px] w-full">
+      <!-- Bouton Décès -->
+      <div id="showDecesBtn" class="menu-card">
+        <svg class="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z" />
+        </svg>
+        <span class="text-base font-bold text-zinc-100">وفيات</span>
+        <span class="text-xs text-amber-400/70">تعزية</span>
+      </div>
+
+      <!-- Bouton Posts -->
+      <div id="showPostsBtn" class="menu-card">
+        <svg class="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+        </svg>
+        <span class="text-base font-bold text-zinc-100">منشورات</span>
+        <span class="text-xs text-amber-400/70">عام</span>
+      </div>
+
+      <!-- Bouton Vidéo -->
+      <div id="showVideoBtn" class="menu-card">
+        <svg class="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+        <span class="text-base font-bold text-zinc-100">فيديو</span>
+        <span class="text-xs text-amber-400/70">إعلان</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODULE DÉCÈS ==================== -->
+  <div id="decesModule" class="hidden flex flex-col items-center justify-start w-full space-y-6 p-4" style="min-height: 100vh;">
+    <!-- Barre de retour -->
+    <div class="w-full max-w-[320px] flex justify-start">
+      <button id="backFromDeces" class="flex items-center gap-2 text-zinc-400 hover:text-zinc-100 transition text-sm font-medium bg-zinc-900/80 px-4 py-2 rounded-xl border border-zinc-800">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12H3M15 6l-6 6 6 6" />
+        </svg>
+        العودة
+      </button>
+    </div>
+    <h1 class="text-base font-semibold text-zinc-400">Dahmouni Décès</h1>
+    <!-- CONTAINER DE PRÉSENTATION (carte carrée) -->
+    <div class="w-full max-w-[320px] p-1 bg-zinc-900 rounded-3xl border border-zinc-800">
+      <!-- 1. LE CARREAU EXPORTABLE -->
+      <div id="memorialCard" class="relative w-full aspect-square rounded-2xl p-4 flex flex-col justify-between items-center overflow-hidden" style="background: radial-gradient(circle at center, #111111 0%, #000000 80%); border: 1px solid rgba(212, 175, 55, 0.35); outline: none !important;">
+        <!-- RUBAN DORÉ -->
+        <div class="gold-ribbon pointer-events-none"></div>
+        <!-- HAUT : Verset -->
+        <div class="w-full flex flex-col items-center pt-0">
+          <img crossorigin="anonymous" src="https://i.ibb.co/GfY90WQh/Screenshot-2026-07-24-20-00-42-686-com-pinterest-edit.jpg" alt="Verset" class="h-[44px] w-auto object-contain block rounded">
+          <div class="w-20 h-[1px] bg-gradient-to-r from-transparent via-amber-500/40 to-transparent mt-1.5"></div>
+        </div>
+        <!-- CONTENU CENTRAL -->
+        <div class="w-full flex flex-row items-center justify-between px-1 my-auto">
+          <!-- ÉLÉMENTS TEXTUELS À DROITE -->
+          <div class="flex-1 flex flex-col items-center justify-center px-2">
+            <div id="genderTitle" class="arabic-text text-amber-400 font-bold text-base">الفقيد</div>
+            <div class="w-full mt-1.5">
+              <h2 id="nameDisplay" dir="rtl" class="arabic-text text-sm font-bold text-zinc-100 leading-tight break-words">Nom & Prénom</h2>
+            </div>
+            <div id="datesDisplay" class="arabic-text text-xs text-zinc-400 mt-1.5 tracking-wider"></div>
+          </div>
+          <!-- OVALE À GAUCHE -->
+          <div class="oval-frame relative flex items-center justify-center bg-zinc-900 shrink-0">
+            <img id="photoPreview" crossorigin="anonymous" src="" alt="Photo" class="w-full h-full object-cover hidden">
+            <div id="placeholderContainer" class="w-full h-full flex items-center justify-center bg-zinc-900 text-zinc-600">
+              <svg id="defaultSilhouette" class="w-20 h-20 text-zinc-700" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <!-- BAS : Signature (nouveau logo) -->
+        <div class="w-full flex flex-col items-center pt-2 pb-1 border-t border-amber-500/20">
+          <img crossorigin="anonymous" src="https://i.ibb.co/cpsG8Zw/1000125126-remove-bg-io.png" alt="Signature" class="h-[26px] w-auto object-contain block">
+          <div class="arabic-text text-amber-400 text-[11px] font-semibold mt-1">الصفحة الرسمية لمدينة الدحموني</div>
+        </div>
+      </div>
+    </div>
+    <!-- 2. OUTILS DE CONTRÔLE -->
+    <div class="w-full max-w-[320px] bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-xl">
+      <!-- Galerie Photo -->
+      <div>
+        <label class="block text-xs text-zinc-400 mb-1 font-medium">Photo</label>
+        <label for="imageUploader" class="flex items-center justify-center gap-2 w-full py-3 px-4 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-xl cursor-pointer text-sm font-medium text-zinc-200 active:scale-[0.98] transition">
+          <svg class="w-5 h-5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+          Ouvrir la galerie
+        </label>
+        <input type="file" id="imageUploader" accept="image/*" class="hidden">
+      </div>
+      <!-- Saisie du nom -->
+      <div>
+        <label for="nameInput" class="block text-xs text-zinc-400 mb-1 font-medium">Nom complet</label>
+        <input type="text" id="nameInput" dir="auto" placeholder="Saisir le nom..." class="w-full py-3 px-4 bg-zinc-900 border border-zinc-700 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 text-sm">
+      </div>
+      <!-- Année de naissance -->
+      <div>
+        <label for="birthSelect" class="block text-xs text-zinc-400 mb-1 font-medium">Année de naissance (Optionnelle)</label>
+        <select id="birthSelect" class="w-full py-2.5 px-3 bg-zinc-900 border border-zinc-700 rounded-xl text-zinc-100 text-sm text-center focus:outline-none focus:border-zinc-400">
+          <!-- Rempli dynamiquement -->
+        </select>
+      </div>
+      <!-- Genre -->
+      <div>
+        <label class="block text-xs text-zinc-400 mb-1 font-medium">Genre</label>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="btnHomme" onclick="setGender('Homme')" class="py-2.5 rounded-xl border text-sm font-medium transition bg-zinc-100 text-zinc-900 border-zinc-100 shadow">Homme</button>
+          <button type="button" id="btnFemme" onclick="setGender('Femme')" class="py-2.5 rounded-xl border text-sm font-medium transition bg-zinc-900 text-zinc-400 border-zinc-800 hover:border-zinc-700">Femme</button>
+        </div>
+      </div>
+      <!-- EXPORT PNG -->
+      <div class="pt-2">
+        <button type="button" onclick="exportDecesCard()" class="w-full py-3.5 px-4 bg-amber-600 hover:bg-amber-500 active:scale-[0.98] transition text-white font-semibold rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          Télécharger en Image (PNG)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODULE POSTS ==================== -->
+  <div id="postsModule" class="hidden flex flex-col items-center justify-start w-full space-y-6 p-4" style="min-height: 100vh;">
+    <!-- Barre de retour -->
+    <div class="w-full max-w-[320px] flex justify-start">
+      <button id="backFromPosts" class="flex items-center gap-2 text-zinc-400 hover:text-zinc-100 transition text-sm font-medium bg-zinc-900/80 px-4 py-2 rounded-xl border border-zinc-800">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12H3M15 6l-6 6 6 6" />
+        </svg>
+        العودة
+      </button>
+    </div>
+    <h1 class="text-base font-semibold text-zinc-400">Dahmouni Publications</h1>
+    <!-- Carte paysage exportable (ratio 4:3) -->
+    <div class="w-full max-w-[320px] p-1 bg-zinc-900 rounded-3xl border border-zinc-800">
+      <div id="postsCard" class="posts-card">
+        <!-- VRAIE IMAGE EN BACKGROUND POUR html2canvas -->
+        <img id="postsBgImage" src="" alt="Fond" class="posts-bg-img hidden" crossorigin="anonymous">
+        <!-- Overlay -->
+        <div class="overlay"></div>
+        <!-- Contenu texte -->
+        <div class="content">
+          <div id="postsMainTitle" class="main-title" style="font-family:'Cairo',sans-serif;direction:rtl;text-align:right;">عنوان رئيسي</div>
+          <div id="postsSubTitle" class="sub-title" style="font-family:'Cairo',sans-serif;direction:rtl;text-align:right;">نص فرعي</div>
+        </div>
+        <!-- Signature (nouveau logo) -->
+        <div class="signature">
+          <img crossorigin="anonymous" src="https://i.ibb.co/cpsG8Zw/1000125126-remove-bg-io.png" alt="Logo">
+          <span class="signature-text" style="font-family:'Cairo',sans-serif;letter-spacing:0;word-spacing:normal;direction:rtl;text-align:center;">الصفحة الرسمية لمدينة الدحموني</span>
+        </div>
+      </div>
+    </div>
+    <!-- Contrôles Posts -->
+    <div class="w-full max-w-[320px] bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-xl">
+      <!-- Upload image de fond -->
+      <div>
+        <label class="block text-xs text-zinc-400 mb-1 font-medium">Image de fond</label>
+        <label for="postsImageUploader" class="flex items-center justify-center gap-2 w-full py-3 px-4 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-xl cursor-pointer text-sm font-medium text-zinc-200 active:scale-[0.98] transition">
+          <svg class="w-5 h-5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+          Choisir une image
+        </label>
+        <input type="file" id="postsImageUploader" accept="image/*" class="hidden">
+      </div>
+      <!-- Grand titre -->
+      <div>
+        <label for="postsMainTitleInput" class="block text-xs text-zinc-400 mb-1 font-medium">Titre principal</label>
+        <input type="text" id="postsMainTitleInput" placeholder="Saisir le titre..." class="w-full py-3 px-4 bg-zinc-900 border border-zinc-700 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 text-sm">
+      </div>
+      <!-- Petit titre -->
+      <div>
+        <label for="postsSubTitleInput" class="block text-xs text-zinc-400 mb-1 font-medium">Sous-titre</label>
+        <input type="text" id="postsSubTitleInput" placeholder="Saisir le sous-titre..." class="w-full py-3 px-4 bg-zinc-900 border border-zinc-700 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 text-sm">
+      </div>
+      <!-- Export PNG -->
+      <div class="pt-2">
+        <button type="button" onclick="exportPostsCard()" class="w-full py-3.5 px-4 bg-amber-600 hover:bg-amber-500 active:scale-[0.98] transition text-white font-semibold rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          Télécharger en Image (PNG)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODULE VIDÉO ==================== -->
+  <div id="videoModule" class="hidden flex flex-col items-center justify-start w-full space-y-6 p-4" style="display: none; min-height: 100vh;">
+    <!-- Barre de retour -->
+    <div class="w-full max-w-[320px] flex justify-start">
+      <button id="backFromVideo" class="flex items-center gap-2 text-zinc-400 hover:text-zinc-100 transition text-sm font-medium bg-zinc-900/80 px-4 py-2 rounded-xl border border-zinc-800">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12H3M15 6l-6 6 6 6" />
+        </svg>
+        العودة
+      </button>
+    </div>
+    <h1 class="text-base font-semibold text-zinc-400">Dahmouni Vidéo</h1>
+
+    <!-- Aperçu en direct (carte 16:9) -->
+    <div class="w-full max-w-[320px] p-1 bg-zinc-900 rounded-3xl border border-zinc-800">
+      <div id="videoCard" class="video-card">
+        <video id="videoBgPreview" class="video-bg hidden" muted loop playsinline></video>
+        <div class="overlay"></div>
+        <div class="content">
+          <div id="videoMainTitle" class="main-title">عنوان رئيسي</div>
+          <div id="videoSubTitle" class="sub-title">نص فرعي</div>
+        </div>
+        <div class="signature">
+          <img id="videoLogoPreview" crossorigin="anonymous" src="https://i.ibb.co/cpsG8Zw/1000125126-remove-bg-io.png" alt="Logo">
+          <span>الصفحة الرسمية لمدينة الدحموني</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contrôles Vidéo -->
+    <div class="w-full max-w-[320px] bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-xl">
+      <!-- Upload vidéo -->
+      <div>
+        <label class="block text-xs text-zinc-400 mb-1 font-medium">Vidéo source</label>
+        <label for="videoUploader" class="flex items-center justify-center gap-2 w-full py-3 px-4 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-xl cursor-pointer text-sm font-medium text-zinc-200 active:scale-[0.98] transition">
+          <svg class="w-5 h-5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"></path>
+          </svg>
+          Choisir une vidéo
+        </label>
+        <input type="file" id="videoUploader" accept="video/*" class="hidden">
+        <p id="videoFileInfo" class="text-[11px] text-zinc-500 mt-1 break-all"></p>
+      </div>
+      <!-- Grand titre -->
+      <div>
+        <label for="videoMainTitleInput" class="block text-xs text-zinc-400 mb-1 font-medium">Titre principal</label>
+        <input type="text" id="videoMainTitleInput" placeholder="Saisir le titre..." class="w-full py-3 px-4 bg-zinc-900 border border-zinc-700 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 text-sm">
+      </div>
+      <!-- Sous-titre -->
+      <div>
+        <label for="videoSubTitleInput" class="block text-xs text-zinc-400 mb-1 font-medium">Sous-titre</label>
+        <input type="text" id="videoSubTitleInput" placeholder="Saisir le sous-titre..." class="w-full py-3 px-4 bg-zinc-900 border border-zinc-700 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 text-sm">
+      </div>
+      <!-- Générer -->
+      <div class="pt-2">
+        <button type="button" id="videoRenderBtn" class="w-full py-3.5 px-4 bg-amber-600 hover:bg-amber-500 active:scale-[0.98] transition text-white font-semibold rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm">
+          Générer la vidéo HD (1080p)
+        </button>
+        <p class="text-[11px] text-zinc-500 mt-2 text-center">Le rendu dure autant que la vidéo (en temps réel). Gardez l'écran allumé.</p>
+      </div>
+    </div>
+
+    <!-- Résultat : aperçu avant téléchargement -->
+    <div id="videoResultBox" class="w-full max-w-[320px] bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-xl" style="display: none;">
+      <label class="block text-xs text-zinc-400 font-medium">Aperçu du rendu</label>
+      <video id="videoResultPreview" controls playsinline class="w-full rounded-xl bg-black"></video>
+      <p id="videoResultInfo" class="text-[11px] text-zinc-500 text-center"></p>
+      <a id="videoDownloadLink" class="w-full py-3.5 px-4 bg-amber-600 hover:bg-amber-500 active:scale-[0.98] transition text-white font-semibold rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm">
+        Télécharger la vidéo
+      </a>
+    </div>
+
+    <!-- Overlay de chargement -->
+    <div id="videoLoader" class="fixed inset-0 bg-black/90 z-[150] flex flex-col items-center justify-center gap-5 p-8" style="display: none;">
+      <div class="video-spinner"></div>
+      <p id="videoLoaderLabel" class="text-amber-400 font-bold text-sm">Rendu en cours…</p>
+      <div class="w-full max-w-[280px] video-loader-bar">
+        <div id="videoLoaderFill"></div>
+      </div>
+      <p id="videoLoaderPct" class="text-zinc-400 text-xs">0%</p>
+      <button type="button" id="videoCancelBtn" class="mt-2 px-5 py-2 rounded-xl border border-zinc-700 text-zinc-300 text-xs">Annuler</button>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+<!--#FIN:interface-->
+<script>
+/*#BLOC:const:mainPage*/
+    // ---------- NAVIGATION GLOBALE ----------
+    const mainPage = document.getElementById('mainPage');
+/*#FIN:const:mainPage*/
+/*#BLOC:const:adminDashboard*/
+    const adminDashboard = document.getElementById('adminDashboard');
+/*#FIN:const:adminDashboard*/
+/*#BLOC:const:decesModule*/
+    const decesModule = document.getElementById('decesModule');
+/*#FIN:const:decesModule*/
+/*#BLOC:const:postsModule*/
+    const postsModule = document.getElementById('postsModule');
+/*#FIN:const:postsModule*/
+/*#BLOC:const:adminToggleBtn*/
+    const adminToggleBtn = document.getElementById('adminToggleBtn');
+/*#FIN:const:adminToggleBtn*/
+/*#BLOC:const:backToMainBtn*/
+    const backToMainBtn = document.getElementById('backToMainBtn');
+/*#FIN:const:backToMainBtn*/
+/*#BLOC:const:showDecesBtn*/
+    const showDecesBtn = document.getElementById('showDecesBtn');
+/*#FIN:const:showDecesBtn*/
+/*#BLOC:const:showPostsBtn*/
+    const showPostsBtn = document.getElementById('showPostsBtn');
+/*#FIN:const:showPostsBtn*/
+/*#BLOC:const:backFromDeces*/
+    const backFromDeces = document.getElementById('backFromDeces');
+/*#FIN:const:backFromDeces*/
+/*#BLOC:const:backFromPosts*/
+    const backFromPosts = document.getElementById('backFromPosts');
+/*#FIN:const:backFromPosts*/
+/*#BLOC:code:mainPage.style.display_=__flex*/
+    // Afficher la page publique par défaut
+    mainPage.style.display = 'flex';
+/*#FIN:code:mainPage.style.display_=__flex*/
+/*#BLOC:code:adminDashboard.style.display_=*/
+    adminDashboard.style.display = 'none';
+/*#FIN:code:adminDashboard.style.display_=*/
+/*#BLOC:code:decesModule.style.display_=__n*/
+    decesModule.style.display = 'none';
+/*#FIN:code:decesModule.style.display_=__n*/
+/*#BLOC:code:postsModule.style.display_=__n*/
+    postsModule.style.display = 'none';
+/*#FIN:code:postsModule.style.display_=__n*/
+/*#BLOC:fn:showAdmin*/
+    function showAdmin() {
+      videoModule.style.display = 'none';
+      mainPage.style.display = 'none';
+      adminDashboard.style.display = 'flex';
+      decesModule.style.display = 'none';
+      postsModule.style.display = 'none';
+    }
+/*#FIN:fn:showAdmin*/
+/*#BLOC:fn:showMain*/
+    function showMain() {
+      videoModule.style.display = 'none';
+      mainPage.style.display = 'flex';
+      adminDashboard.style.display = 'none';
+      decesModule.style.display = 'none';
+      postsModule.style.display = 'none';
+    }
+/*#FIN:fn:showMain*/
+/*#BLOC:fn:showDeces*/
+    function showDeces() {
+      videoModule.style.display = 'none';
+      mainPage.style.display = 'none';
+      adminDashboard.style.display = 'none';
+      decesModule.style.display = 'flex';
+      postsModule.style.display = 'none';
+    }
+/*#FIN:fn:showDeces*/
+/*#BLOC:fn:showPosts*/
+    function showPosts() {
+      videoModule.style.display = 'none';
+      mainPage.style.display = 'none';
+      adminDashboard.style.display = 'none';
+      decesModule.style.display = 'none';
+      postsModule.style.display = 'flex';
+    }
+/*#FIN:fn:showPosts*/
+/*#BLOC:code:adminToggleBtn.addEventListene*/
+    adminToggleBtn.addEventListener('click', showAdmin);
+/*#FIN:code:adminToggleBtn.addEventListene*/
+/*#BLOC:code:backToMainBtn.addEventListener*/
+    backToMainBtn.addEventListener('click', showMain);
+/*#FIN:code:backToMainBtn.addEventListener*/
+/*#BLOC:code:showDecesBtn.addEventListener(*/
+    showDecesBtn.addEventListener('click', showDeces);
+/*#FIN:code:showDecesBtn.addEventListener(*/
+/*#BLOC:code:showPostsBtn.addEventListener(*/
+    showPostsBtn.addEventListener('click', showPosts);
+/*#FIN:code:showPostsBtn.addEventListener(*/
+/*#BLOC:code:backFromDeces.addEventListener*/
+    backFromDeces.addEventListener('click', showAdmin);
+/*#FIN:code:backFromDeces.addEventListener*/
+/*#BLOC:code:backFromPosts.addEventListener*/
+    backFromPosts.addEventListener('click', showAdmin);
+/*#FIN:code:backFromPosts.addEventListener*/
+/*#BLOC:const:imageUploader*/
+    // ---------- MODULE DÉCÈS ----------
+    const imageUploader = document.getElementById('imageUploader');
+/*#FIN:const:imageUploader*/
+/*#BLOC:const:photoPreview*/
+    const photoPreview = document.getElementById('photoPreview');
+/*#FIN:const:photoPreview*/
+/*#BLOC:const:placeholderContainer*/
+    const placeholderContainer = document.getElementById('placeholderContainer');
+/*#FIN:const:placeholderContainer*/
+/*#BLOC:const:defaultSilhouette*/
+    const defaultSilhouette = document.getElementById('defaultSilhouette');
+/*#FIN:const:defaultSilhouette*/
+/*#BLOC:const:nameInput*/
+    const nameInput = document.getElementById('nameInput');
+/*#FIN:const:nameInput*/
+/*#BLOC:const:nameDisplay*/
+    const nameDisplay = document.getElementById('nameDisplay');
+/*#FIN:const:nameDisplay*/
+/*#BLOC:const:birthSelect*/
+    const birthSelect = document.getElementById('birthSelect');
+/*#FIN:const:birthSelect*/
+/*#BLOC:const:datesDisplay*/
+    const datesDisplay = document.getElementById('datesDisplay');
+/*#FIN:const:datesDisplay*/
+/*#BLOC:const:genderTitle*/
+    const genderTitle = document.getElementById('genderTitle');
+/*#FIN:const:genderTitle*/
+/*#BLOC:const:btnHomme*/
+    const btnHomme = document.getElementById('btnHomme');
+/*#FIN:const:btnHomme*/
+/*#BLOC:const:btnFemme*/
+    const btnFemme = document.getElementById('btnFemme');
+/*#FIN:const:btnFemme*/
+/*#BLOC:const:currentYear*/
+    const currentYear = new Date().getFullYear();
+/*#FIN:const:currentYear*/
+/*#BLOC:const:defaultOpt*/
+    const defaultOpt = document.createElement('option');
+/*#FIN:const:defaultOpt*/
+/*#BLOC:code:defaultOpt.value_=____*/
+    defaultOpt.value = "";
+/*#FIN:code:defaultOpt.value_=____*/
+/*#BLOC:code:defaultOpt.textContent_=__Non_*/
+    defaultOpt.textContent = "Non spécifiée";
+/*#FIN:code:defaultOpt.textContent_=__Non_*/
+/*#BLOC:code:defaultOpt.selected_=_true_*/
+    defaultOpt.selected = true;
+/*#FIN:code:defaultOpt.selected_=_true_*/
+/*#BLOC:code:birthSelect.appendChild(defaul*/
+    birthSelect.appendChild(defaultOpt);
+/*#FIN:code:birthSelect.appendChild(defaul*/
+/*#BLOC:code:for_(let_y_=_currentYear__y_>=*/
+    for (let y = currentYear; y >= 1900; y--) {
+      const opt = document.createElement('option');
+      opt.value = y;
+      opt.textContent = y;
+      birthSelect.appendChild(opt);
+    }
+/*#FIN:code:for_(let_y_=_currentYear__y_>=*/
+/*#BLOC:code:imageUploader.addEventListener*/
+    imageUploader.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          photoPreview.src = event.target.result;
+          photoPreview.classList.remove('hidden');
+          defaultSilhouette.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+/*#FIN:code:imageUploader.addEventListener*/
+/*#BLOC:code:nameInput.addEventListener(_in*/
+    nameInput.addEventListener('input', function(e) {
+      const value = e.target.value.trim();
+      nameDisplay.textContent = value !== '' ? value : 'Nom & Prénom';
+    });
+/*#FIN:code:nameInput.addEventListener(_in*/
+/*#BLOC:fn:updateDates*/
+    function updateDates() {
+      const b = birthSelect.value;
+      if (b !== "") {
+        datesDisplay.textContent = `${b} - ${currentYear}`;
+      } else {
+        datesDisplay.textContent = '';
+      }
+    }
+/*#FIN:fn:updateDates*/
+/*#BLOC:code:birthSelect.addEventListener(_*/
+    birthSelect.addEventListener('change', updateDates);
+/*#FIN:code:birthSelect.addEventListener(_*/
+/*#BLOC:code:updateDates()_*/
+    updateDates();
+/*#FIN:code:updateDates()_*/
+/*#BLOC:fn:setGender*/
+    function setGender(gender) {
+      if (gender === 'Homme') {
+        genderTitle.textContent = 'الفقيد';
+        btnHomme.className = "py-2.5 rounded-xl border text-sm font-medium transition bg-zinc-100 text-zinc-900 border-zinc-100 shadow";
+        btnFemme.className = "py-2.5 rounded-xl border text-sm font-medium transition bg-zinc-900 text-zinc-400 border-zinc-800 hover:border-zinc-700";
+        defaultSilhouette.innerHTML = '<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>';
+      } else {
+        genderTitle.textContent = 'الفقيدة';
+        btnFemme.className = "py-2.5 rounded-xl border text-sm font-medium transition bg-zinc-100 text-zinc-900 border-zinc-100 shadow";
+        btnHomme.className = "py-2.5 rounded-xl border text-sm font-medium transition bg-zinc-900 text-zinc-400 border-zinc-800 hover:border-zinc-700";
+        defaultSilhouette.innerHTML = '<path d="M12 2C9.79 2 8 3.79 8 6s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 12c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/>';
+      }
+    }
+/*#FIN:fn:setGender*/
+/*#BLOC:fn:exportCardToPng*/
+    // Export PNG haute définition : largeur cible fixe, indépendante de l'écran
+    async function exportCardToPng(card, targetWidth, filename, bg) {
+      await document.fonts.ready;
+      // Attend que toutes les images visibles soient chargées et décodées
+      const imgs = Array.from(card.querySelectorAll('img')).filter(i => i.getAttribute('src') && !i.classList.contains('hidden'));
+      await Promise.all(imgs.map(i => i.complete ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; })));
+      await Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : null));
+
+      const rect = card.getBoundingClientRect();
+      const scale = Math.min(8, targetWidth / rect.width);
+      const canvas = await html2canvas(card, {
+        scale: scale,
+        useCORS: true,
+        backgroundColor: bg,
+        logging: false,
+        imageTimeout: 20000
+      });
+      // Blob au lieu de dataURL : fiable sur mobile pour les grandes images
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('Image vide');
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = url;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+/*#FIN:fn:exportCardToPng*/
+/*#BLOC:fn:exportDecesCard*/
+    async function exportDecesCard() {
+      try {
+        await exportCardToPng(document.getElementById('memorialCard'), 2160, 'dahmouni-deces.png', '#000000');
+      } catch (err) {
+        console.error('Erreur export :', err);
+        alert('Erreur lors de la génération de l\'image.');
+      }
+    }
+/*#FIN:fn:exportDecesCard*/
+/*#BLOC:code:window.setGender_=_setGender_*/
+    window.setGender = setGender;
+/*#FIN:code:window.setGender_=_setGender_*/
+/*#BLOC:code:window.exportDecesCard_=_expor*/
+    window.exportDecesCard = exportDecesCard;
+/*#FIN:code:window.exportDecesCard_=_expor*/
+/*#BLOC:const:postsImageUploader*/
+    // ---------- MODULE POSTS ----------
+    const postsImageUploader = document.getElementById('postsImageUploader');
+/*#FIN:const:postsImageUploader*/
+/*#BLOC:const:postsBgImage*/
+    const postsBgImage = document.getElementById('postsBgImage');
+/*#FIN:const:postsBgImage*/
+/*#BLOC:const:postsMainTitleInput*/
+    const postsMainTitleInput = document.getElementById('postsMainTitleInput');
+/*#FIN:const:postsMainTitleInput*/
+/*#BLOC:const:postsSubTitleInput*/
+    const postsSubTitleInput = document.getElementById('postsSubTitleInput');
+/*#FIN:const:postsSubTitleInput*/
+/*#BLOC:const:postsMainTitle*/
+    const postsMainTitle = document.getElementById('postsMainTitle');
+/*#FIN:const:postsMainTitle*/
+/*#BLOC:const:postsSubTitle*/
+    const postsSubTitle = document.getElementById('postsSubTitle');
+/*#FIN:const:postsSubTitle*/
+/*#BLOC:code:postsImageUploader.addEventLis*/
+    postsImageUploader.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const dataUrl = event.target.result;
+          postsBgImage.src = dataUrl;
+          postsBgImage.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+/*#FIN:code:postsImageUploader.addEventLis*/
+/*#BLOC:code:postsMainTitleInput.addEventLi*/
+    postsMainTitleInput.addEventListener('input', function() {
+      const val = this.value.trim();
+      postsMainTitle.textContent = val !== '' ? val : 'عنوان رئيسي';
+    });
+/*#FIN:code:postsMainTitleInput.addEventLi*/
+/*#BLOC:code:postsSubTitleInput.addEventLis*/
+    postsSubTitleInput.addEventListener('input', function() {
+      const val = this.value.trim();
+      postsSubTitle.textContent = val !== '' ? val : 'نص فرعي';
+    });
+/*#FIN:code:postsSubTitleInput.addEventLis*/
+/*#BLOC:fn:exportPostsCard*/
+    async function exportPostsCard() {
+      try {
+        await exportCardToPng(document.getElementById('postsCard'), 2400, 'dahmouni-post.png', '#0a0a0a');
+      } catch (err) {
+        console.error('Erreur export :', err);
+        alert('Erreur lors de la génération de l\'image.');
+      }
+    }
+/*#FIN:fn:exportPostsCard*/
+/*#BLOC:code:window.exportPostsCard_=_expor*/
+    window.exportPostsCard = exportPostsCard;
+/*#FIN:code:window.exportPostsCard_=_expor*/
+
+    // ---------- MODULE VIDÉO ----------
+    const videoModule = document.getElementById('videoModule');
+    const showVideoBtn = document.getElementById('showVideoBtn');
+    const backFromVideo = document.getElementById('backFromVideo');
+    const videoCard = document.getElementById('videoCard');
+    const videoUploader = document.getElementById('videoUploader');
+    const videoFileInfo = document.getElementById('videoFileInfo');
+    const videoBgPreview = document.getElementById('videoBgPreview');
+    const videoMainTitleInput = document.getElementById('videoMainTitleInput');
+    const videoSubTitleInput = document.getElementById('videoSubTitleInput');
+    const videoMainTitle = document.getElementById('videoMainTitle');
+    const videoSubTitle = document.getElementById('videoSubTitle');
+    const videoRenderBtn = document.getElementById('videoRenderBtn');
+    const videoResultBox = document.getElementById('videoResultBox');
+    const videoResultPreview = document.getElementById('videoResultPreview');
+    const videoResultInfo = document.getElementById('videoResultInfo');
+    const videoDownloadLink = document.getElementById('videoDownloadLink');
+    const videoLoader = document.getElementById('videoLoader');
+    const videoLoaderLabel = document.getElementById('videoLoaderLabel');
+    const videoLoaderFill = document.getElementById('videoLoaderFill');
+    const videoLoaderPct = document.getElementById('videoLoaderPct');
+    const videoCancelBtn = document.getElementById('videoCancelBtn');
+
+    const FADE_SECONDS = 1;        // durée du fondu d'entrée et de sortie
+    const VIDEO_FPS = 30;
+    const GOLD = '#d4af37';
+    const LOGO_URL = 'https://i.ibb.co/cpsG8Zw/1000125126-remove-bg-io.png';
+
+    let videoSourceUrl = null;     // URL de la vidéo importée
+    let resultUrl = null;          // URL du rendu final
+    let logoImg = null;            // logo prêt pour le canvas
+    let logoPromise = null;
+    let cancelRender = false;
+
+    showVideoBtn.addEventListener('click', showVideo);
+    backFromVideo.addEventListener('click', showAdmin);
+
+    function showVideo() {
+      mainPage.style.display = 'none';
+      adminDashboard.style.display = 'none';
+      decesModule.style.display = 'none';
+      postsModule.style.display = 'none';
+      videoModule.style.display = 'flex';
+    }
+
+    function sleep(ms) {
+      return new Promise(r => setTimeout(r, ms));
+    }
+
+    // Logo chargé avec CORS (sinon le canvas serait "tainted" et la vidéo vide)
+    function loadLogo() {
+      if (logoPromise) return logoPromise;
+      logoPromise = new Promise(resolve => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => { logoImg = img; resolve(img); };
+        img.onerror = () => { logoPromise = null; resolve(null); };
+        img.src = LOGO_URL;
+      });
+      return logoPromise;
+    }
+    loadLogo();
+
+    // Format de sortie selon l'orientation de la source (pas de recadrage excessif)
+    function getOutputSize(vw, vh) {
+      if (vh > vw * 1.05) return { w: 1080, h: 1920 };   // vertical (téléphone)
+      if (vw > vh * 1.05) return { w: 1920, h: 1080 };   // horizontal
+      return { w: 1080, h: 1080 };                        // carré
+    }
+
+    videoUploader.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (videoSourceUrl) URL.revokeObjectURL(videoSourceUrl);
+      videoSourceUrl = URL.createObjectURL(file);
+      videoBgPreview.onloadedmetadata = () => {
+        const size = getOutputSize(videoBgPreview.videoWidth, videoBgPreview.videoHeight);
+        videoCard.style.aspectRatio = `${size.w} / ${size.h}`;
+      };
+      videoBgPreview.src = videoSourceUrl;
+      videoBgPreview.classList.remove('hidden');
+      videoBgPreview.play().catch(() => {});
+      videoFileInfo.textContent = `${file.name} (${(file.size / 1048576).toFixed(1)} Mo)`;
+      videoResultBox.style.display = 'none';
+    });
+
+    videoMainTitleInput.addEventListener('input', function() {
+      const val = this.value.trim();
+      videoMainTitle.textContent = val !== '' ? val : 'عنوان رئيسي';
+    });
+
+    videoSubTitleInput.addEventListener('input', function() {
+      const val = this.value.trim();
+      videoSubTitle.textContent = val !== '' ? val : 'نص فرعي';
+    });
+
+    // Meilleur format disponible : MP4 uniquement s'il est réellement en H.264
+    // (un MP4 sans codec précisé peut contenir du VP9, mal lu par iPhone/WhatsApp)
+    function pickVideoMime() {
+      const candidates = [
+        'video/mp4;codecs=avc1.640028,mp4a.40.2',
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm'
+      ];
+      return candidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+    }
+
+    function setLoaderProgress(pct) {
+      const v = Math.max(0, Math.min(100, Math.round(pct)));
+      videoLoaderFill.style.width = v + '%';
+      videoLoaderPct.textContent = v + '%';
+    }
+
+    // Fondu : 0 = noir, 1 = image pleine (entrée au début, sortie à la fin)
+    function computeFade(t, duration) {
+      const fadeIn = Math.min(1, t / FADE_SECONDS);
+      const fadeOut = Math.min(1, Math.max(0, (duration - t) / FADE_SECONDS));
+      return Math.max(0, Math.min(fadeIn, fadeOut));
+    }
+
+    // Découpe un texte en lignes selon la largeur disponible
+    function wrapLines(ctx, text, maxWidth) {
+      const words = text.split(/\s+/);
+      const lines = [];
+      let line = '';
+      words.forEach(word => {
+        const test = line ? line + ' ' + word : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      });
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    // Réduit la taille de police jusqu'à ce que le texte tienne en maxLines lignes
+    function fitText(ctx, text, weight, maxSize, minSize, maxW, maxLines) {
+      let size = maxSize;
+      let lines;
+      for (;;) {
+        ctx.font = `${weight} ${size}px Cairo, sans-serif`;
+        lines = wrapLines(ctx, text, maxW);
+        if (lines.length <= maxLines || size <= minSize) break;
+        size -= 4;
+      }
+      return { size, lines };
+    }
+
+    // Dessine une image du rendu (fade : 0 = noir, 1 = pleine)
+    function drawVideoFrame(ctx, W, H, srcVideo, title, subtitle, fade) {
+      const u = Math.min(W, H) / 1080;
+      const margin = (W > H ? 110 : 70) * u;
+      const maxW = W - margin * 2;
+
+      // 1. Vidéo en mode "cover"
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, W, H);
+      const vw = srcVideo.videoWidth || W;
+      const vh = srcVideo.videoHeight || H;
+      const scale = Math.max(W / vw, H / vh);
+      const dw = vw * scale;
+      const dh = vh * scale;
+      ctx.drawImage(srcVideo, (W - dw) / 2, (H - dh) / 2, dw, dh);
+
+      // 2. Dégradé sombre en bas (comme la carte Posts)
+      const grad = ctx.createLinearGradient(0, H, 0, H * 0.4);
+      grad.addColorStop(0, 'rgba(0,0,0,0.95)');
+      grad.addColorStop(0.55, 'rgba(0,0,0,0.5)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 3. Contenu (texte + signature)
+      ctx.direction = 'rtl';
+      ctx.textBaseline = 'alphabetic';
+      ctx.textAlign = 'right';
+      ctx.shadowColor = 'rgba(0,0,0,0.9)';
+      ctx.shadowBlur = 24 * u;
+
+      const barH = 140 * u;
+      let y = H - barH - 48 * u;           // base de la dernière ligne
+
+      if (subtitle) {
+        const sub = fitText(ctx, subtitle, 500, 52 * u, 30 * u, maxW, 2);
+        const lh = sub.size * 1.25;
+        ctx.fillStyle = GOLD;
+        sub.lines.forEach((l, i) => ctx.fillText(l, W - margin, y - (sub.lines.length - 1 - i) * lh));
+        y -= (sub.lines.length - 1) * lh + lh + 10 * u;
+      }
+      if (title) {
+        const tt = fitText(ctx, title, 800, 96 * u, 52 * u, maxW, 3);
+        const lh = tt.size * 1.2;
+        ctx.fillStyle = '#ffffff';
+        tt.lines.forEach((l, i) => ctx.fillText(l, W - margin, y - (tt.lines.length - 1 - i) * lh));
+      }
+
+      // Bandeau signature
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.fillRect(0, H - barH, W, barH);
+      ctx.fillStyle = 'rgba(212,175,55,0.35)';
+      ctx.fillRect(0, H - barH, W, 2 * u);
+      if (logoImg) {
+        const lh = 64 * u;
+        const lw = logoImg.naturalWidth * (lh / logoImg.naturalHeight);
+        ctx.drawImage(logoImg, (W - lw) / 2, H - barH + 14 * u, lw, lh);
+      }
+      ctx.font = `600 ${30 * u}px Cairo, sans-serif`;
+      ctx.fillStyle = GOLD;
+      ctx.textAlign = 'center';
+      ctx.fillText('الصفحة الرسمية لمدينة الدحموني', W / 2, H - 32 * u);
+
+      // 4. Fondu noir par-dessus tout (vidéo + texte + signature)
+      if (fade < 1) {
+        ctx.fillStyle = '#000';
+        ctx.globalAlpha = 1 - fade;
+        ctx.fillRect(0, 0, W, H);
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    videoCancelBtn.addEventListener('click', () => { cancelRender = true; });
+
+    async function renderVideo() {
+      if (!videoSourceUrl) {
+        alert('Choisissez d\'abord une vidéo.');
+        return;
+      }
+      if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
+        alert('Ce navigateur ne permet pas l\'export vidéo.');
+        return;
+      }
+
+      const title = videoMainTitleInput.value.trim();
+      const subtitle = videoSubTitleInput.value.trim();
+      const mime = pickVideoMime();
+
+      cancelRender = false;
+      videoRenderBtn.disabled = true;
+      videoResultBox.style.display = 'none';
+      videoBgPreview.pause();
+      videoLoaderLabel.textContent = 'Préparation…';
+      setLoaderProgress(0);
+      videoLoader.style.display = 'flex';
+
+      // Tout ce qui exige un geste de l'utilisateur est lancé ici (iOS)
+      const src = document.createElement('video');
+      src.src = videoSourceUrl;
+      src.playsInline = true;
+      src.preload = 'auto';
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const audioCtx = new AC();
+      audioCtx.resume().catch(() => {});
+      const gain = audioCtx.createGain();
+      const audioDest = audioCtx.createMediaStreamDestination();
+      // Le son est capté sans être envoyé aux haut-parleurs
+      audioCtx.createMediaElementSource(src).connect(gain);
+      gain.connect(audioDest);
+      gain.gain.value = 0;
+
+      let stream = null;
+      let recorder = null;
+      const onVisibility = () => {
+        if (!recorder) return;
+        if (document.hidden) {
+          src.pause();
+          if (recorder.state === 'recording') recorder.pause();
+        } else {
+          if (recorder.state === 'paused') recorder.resume();
+          if (!src.ended) src.play().catch(() => {});
+        }
+      };
+
+      try {
+        // Débloque la lecture (iOS), puis revient au début
+        await src.play();
+        src.pause();
+        if (src.currentTime > 0) {
+          src.currentTime = 0;
+          await new Promise(r => src.addEventListener('seeked', r, { once: true }));
+        }
+        const duration = src.duration;
+        if (!isFinite(duration) || duration <= 0) {
+          throw new Error('Durée de la vidéo inconnue');
+        }
+
+        const { w: W, h: H } = getOutputSize(src.videoWidth, src.videoHeight);
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        // Polices (sous-ensemble arabe de Cairo) et logo prêts avant la 1re image
+        await Promise.all([
+          document.fonts.load('800 96px Cairo', title || 'ع'),
+          document.fonts.load('500 52px Cairo', subtitle || 'ع'),
+          document.fonts.load('600 30px Cairo', 'الصفحة الرسمية لمدينة الدحموني'),
+          loadLogo()
+        ]);
+
+        // 1re image (noire) dessinée avant le début de l'enregistrement
+        drawVideoFrame(ctx, W, H, src, title, subtitle, 0);
+
+        stream = canvas.captureStream(VIDEO_FPS);
+        audioDest.stream.getAudioTracks().forEach(track => stream.addTrack(track));
+
+        const options = {
+          videoBitsPerSecond: W * H > 1500000 ? 12000000 : 8000000,
+          audioBitsPerSecond: 192000
+        };
+        if (mime) options.mimeType = mime;
+        recorder = new MediaRecorder(stream, options);
+        const chunks = [];
+        recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+        const stopped = new Promise(resolve => { recorder.onstop = resolve; });
+        document.addEventListener('visibilitychange', onVisibility);
+
+        videoLoaderLabel.textContent = 'Rendu en cours…';
+        recorder.start(250);
+        await src.play();
+
+        // Boucle de rendu en temps réel
+        await new Promise(resolve => {
+          let done = false;
+          const finish = () => { if (!done) { done = true; resolve(); } };
+          src.addEventListener('ended', finish, { once: true });
+          const tick = () => {
+            if (done) return;
+            if (cancelRender) { finish(); return; }
+            const t = src.currentTime;
+            const fade = computeFade(t, duration);
+            drawVideoFrame(ctx, W, H, src, title, subtitle, fade);
+            gain.gain.value = fade;
+            setLoaderProgress((t / duration) * 100);
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+
+        if (!cancelRender) {
+          // Image finale noire maintenue un instant, puis arrêt propre
+          videoLoaderLabel.textContent = 'Finalisation…';
+          gain.gain.value = 0;
+          drawVideoFrame(ctx, W, H, src, title, subtitle, 0);
+          setLoaderProgress(100);
+          await sleep(300);
+        }
+        if (recorder.state !== 'inactive') recorder.stop();
+        await stopped;
+        if (cancelRender) return;
+
+        const type = recorder.mimeType || mime || 'video/webm';
+        const ext = type.includes('mp4') ? 'mp4' : 'webm';
+        const blob = new Blob(chunks, { type: type.split(';')[0] });
+        if (resultUrl) URL.revokeObjectURL(resultUrl);
+        resultUrl = URL.createObjectURL(blob);
+
+        videoResultPreview.src = resultUrl;
+        videoDownloadLink.href = resultUrl;
+        videoDownloadLink.download = `dahmouni-video.${ext}`;
+        videoResultInfo.textContent = `${W}×${H} · ${ext.toUpperCase()} · ${(blob.size / 1048576).toFixed(1)} Mo`;
+        videoResultBox.style.display = 'block';
+        videoResultBox.scrollIntoView({ behavior: 'smooth' });
+      } catch (err) {
+        console.error('Erreur rendu vidéo :', err);
+        alert('Erreur lors du rendu de la vidéo : ' + err.message);
+        if (recorder && recorder.state !== 'inactive') recorder.stop();
+      } finally {
+        document.removeEventListener('visibilitychange', onVisibility);
+        src.pause();
+        src.removeAttribute('src');
+        src.load();
+        if (stream) stream.getTracks().forEach(track => track.stop());
+        audioCtx.close().catch(() => {});
+        videoLoader.style.display = 'none';
+        videoRenderBtn.disabled = false;
+        videoBgPreview.play().catch(() => {});
+      }
+    }
+
+    videoRenderBtn.addEventListener('click', renderVideo);
+</script>
+
+  <!-- Service Worker -->
+  <script>
+/*#BLOC:js-2*/
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+    }
+/*#FIN:js-2*/
+</script>
+<!-- mastercode:modules:start -->
+
+<style id="mastercode-signature-style">
+#mastercode-signature{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:calc(3px + env(safe-area-inset-bottom, 0px));
+  z-index:2147482000;
+  text-align:center;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.06em;
+  color:rgba(148,163,184,.55);
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+</style>
+<div id="mastercode-signature">Made by Laiche Brahim</div>
+    
+
+<style id="mastercode-native-style">
+html{
+  touch-action:manipulation;
+  overscroll-behavior:none;
+}
+body{
+  overscroll-behavior:none;
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+}
+input,textarea,[contenteditable="true"]{
+  -webkit-user-select:text;
+  user-select:text;
+}
+</style>
+<script>
+(function(){
+  document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, { passive:false });
+  document.addEventListener('contextmenu', function(e){
+    var t = e.target;
+    if(t && t.closest && t.closest('input,textarea,[contenteditable="true"]')) return;
+    e.preventDefault();
+  });
+})();
+</script>
+    
+
+<script>
+(function(){
+  if(!('wakeLock' in navigator)) return;
+  var lock = null;
+  async function acquire(){
+    try{
+      lock = await navigator.wakeLock.request('screen');
+      lock.addEventListener('release', function(){ lock = null; });
+    }catch(e){}
+  }
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible' && !lock) acquire();
+  });
+  document.addEventListener('pointerdown', function(){ if(!lock) acquire(); }, { once:true });
+  acquire();
+})();
+</script>
+    
+
+<style id="mastercode-update-style">
+#mastercode-update{
+  position:fixed;
+  top:calc(44px + env(safe-area-inset-top, 0px));
+  left:50%;
+  transform:translate(-50%,-300%);
+  z-index:2147483100;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  max-width:calc(100% - 24px);
+  padding:7px 8px 7px 14px;
+  border-radius:999px;
+  background:rgba(17,19,25,.96);
+  border:1px solid rgba(232,184,76,.4);
+  box-shadow:0 8px 28px rgba(0,0,0,.4);
+  color:#f3d58f;
+  font:600 11px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  transition:transform .3s ease;
+}
+#mastercode-update.show{
+  transform:translate(-50%,0);
+}
+#mastercode-update button{
+  border:0;
+  border-radius:999px;
+  padding:7px 12px;
+  background:linear-gradient(135deg,#f5d88f,#e8b84c);
+  color:#17130a;
+  font:800 10px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:.05em;
+  cursor:pointer;
+}
+</style>
+<div id="mastercode-update">
+  <span>Nouvelle version disponible</span>
+  <button type="button" id="mastercode-update-btn">RECHARGER</button>
+</div>
+<script>
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+  var el = document.getElementById('mastercode-update');
+  var btn = document.getElementById('mastercode-update-btn');
+  if(!el || !btn) return;
+  function beep(notes){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      var ctx = window.__mcAudio || (window.__mcAudio = new AC());
+      if(ctx.state === 'suspended') ctx.resume().catch(function(){});
+      var t0 = ctx.currentTime + .01;
+      notes.forEach(function(freq, i){
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        var t = t0 + i * .12;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(.08, t + .015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + .3);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + .32);
+      });
+    }catch(e){}
+  }
+  document.addEventListener('pointerdown', function(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      var ctx = window.__mcAudio || (window.__mcAudio = new AC());
+      if(ctx.state === 'suspended') ctx.resume().catch(function(){});
+    }catch(e){}
+  }, { once:true });
+  var had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', function(){
+    if(had){
+      el.classList.add('show');
+      beep([523.25, 783.99]);
+    }
+    had = true;
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState !== 'visible') return;
+    navigator.serviceWorker.getRegistration().then(function(r){
+      if(r) r.update().catch(function(){});
+    }).catch(function(){});
+  });
+  btn.addEventListener('click', function(){ location.reload(); });
+})();
+</script>
+    
+
+<script>
+(function(){
+  if(!navigator.vibrate) return;
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('button,[role="button"],a,input[type="button"],input[type="submit"]') : null;
+    if(t) navigator.vibrate(8);
+  }, true);
+})();
+</script>
+    
+
+<script>
+(function(){
+  var DARK = '#000000';
+  var LIGHT = '#ffffff';
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function apply(){
+    var tag = document.querySelector('meta[name="theme-color"]');
+    if(!tag){
+      tag = document.createElement('meta');
+      tag.setAttribute('name', 'theme-color');
+      document.head.appendChild(tag);
+    }
+    tag.setAttribute('content', mq.matches ? DARK : LIGHT);
+  }
+  apply();
+  if(mq.addEventListener) mq.addEventListener('change', apply);
+})();
+</script>
+    
+
+<style id="mastercode-install-style">
+#mastercode-install{
+  position:fixed;
+  left:16px;
+  right:16px;
+  bottom:calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index:2147483000;
+  width:auto;
+  max-width:460px;
+  margin:0 auto;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+#mastercode-install[hidden],
+#mastercode-install-panel[hidden]{
+  display:none!important;
+}
+#mastercode-install-button{
+  width:100%;
+  min-height:54px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  padding:13px 20px;
+  border:1px solid rgba(255,224,155,.5);
+  border-radius:17px;
+  color:#17130a;
+  background:linear-gradient(135deg,#f5d88f 0%,#e8b84c 48%,#d6a23a 100%);
+  box-shadow:0 9px 30px rgba(0,0,0,.3),0 0 24px rgba(232,184,76,.16);
+  font-size:13px;
+  font-weight:850;
+  letter-spacing:.045em;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .15s ease,filter .15s ease;
+}
+#mastercode-install-button:active{
+  transform:scale(.98);
+  filter:brightness(.95);
+}
+#mastercode-install-button svg{
+  width:21px;
+  height:21px;
+  flex-shrink:0;
+}
+#mastercode-install-panel{
+  margin-bottom:10px;
+  padding:17px;
+  color:#f8fafc;
+  background:rgba(17,19,25,.97);
+  border:1px solid rgba(232,184,76,.3);
+  border-radius:18px;
+  box-shadow:0 14px 45px rgba(0,0,0,.48);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+#mastercode-install-panel .mc-install-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+  color:#f3d58f;
+  font-size:14px;
+  font-weight:850;
+}
+#mastercode-install-panel .mc-install-close{
+  width:30px;
+  height:30px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:9px;
+  color:#cbd5e1;
+  background:rgba(255,255,255,.06);
+  font-size:19px;
+  cursor:pointer;
+}
+#mastercode-install-panel .mc-install-step{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  margin-top:12px;
+  color:#cbd5e1;
+  font-size:12px;
+  line-height:1.55;
+}
+#mastercode-install-panel .mc-install-number{
+  width:25px;
+  height:25px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  border-radius:8px;
+  color:#e8b84c;
+  background:rgba(232,184,76,.12);
+  font-size:11px;
+  font-weight:900;
+}
+#mastercode-install-panel strong{
+  color:#fff;
+}
+#mastercode-install-panel .mc-install-note{
+  margin-top:13px;
+  padding-top:11px;
+  border-top:1px solid rgba(255,255,255,.08);
+  color:#94a3b8;
+  font-size:10px;
+  line-height:1.5;
+}
+@media(min-width:700px){
+  #mastercode-install{
+    bottom:24px;
+  }
+}
+</style>
+
+<div id="mastercode-install" hidden>
+  <div id="mastercode-install-panel" hidden>
+    <div class="mc-install-title">
+      <span>Installer sur votre téléphone</span>
+      <button type="button" class="mc-install-close" id="mastercode-install-close" aria-label="Fermer">×</button>
+    </div>
+    <div class="mc-install-step">
+      <span class="mc-install-number">1</span>
+      <span>Appuyez sur le bouton <strong>Partager</strong> de Safari.</span>
+    </div>
+    <div class="mc-install-step">
+      <span class="mc-install-number">2</span>
+      <span>Faites défiler les options et choisissez <strong>Sur l’écran d’accueil</strong>.</span>
+    </div>
+    <div class="mc-install-step">
+      <span class="mc-install-number">3</span>
+      <span>Appuyez sur <strong>Ajouter</strong> pour installer l’application.</span>
+    </div>
+    <div class="mc-install-note">L’application sera accessible directement depuis l’écran d’accueil de votre iPhone.</div>
+  </div>
+
+  <button type="button" id="mastercode-install-button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="4" y="3" width="16" height="18" rx="3"/>
+      <path d="M12 8v8M8.5 12.5 12 16l3.5-3.5"/>
+    </svg>
+    <span>INSTALLER L’APPLICATION</span>
+  </button>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  const root = document.getElementById('mastercode-install');
+  const button = document.getElementById('mastercode-install-button');
+  const panel = document.getElementById('mastercode-install-panel');
+  const close = document.getElementById('mastercode-install-close');
+
+  if(!root || !button || !panel) return;
+
+  const standalone = window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  if(standalone) return;
+
+  const ua = navigator.userAgent || '';
+  const isIOS = /iphone|ipad|ipod/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  let deferredPrompt = null;
+
+  if(isIOS){
+    root.hidden = false;
+  }
+
+  window.addEventListener('beforeinstallprompt', function(event){
+    event.preventDefault();
+    deferredPrompt = event;
+    root.hidden = false;
+    panel.hidden = true;
+  });
+
+  button.addEventListener('click', async function(){
+    if(deferredPrompt){
+      const promptEvent = deferredPrompt;
+      deferredPrompt = null;
+
+      try{
+        await promptEvent.prompt();
+        const result = await promptEvent.userChoice;
+
+        if(result && result.outcome === 'accepted'){
+          root.hidden = true;
+          panel.hidden = true;
+        }
+      }catch(error){
+        console.error('Installation PWA:', error);
+      }
+      return;
+    }
+
+    if(isIOS){
+      panel.hidden = !panel.hidden;
+    }
+  });
+
+  if(close){
+    close.addEventListener('click', function(){
+      panel.hidden = true;
+    });
+  }
+
+  window.addEventListener('appinstalled', function(){
+    root.hidden = true;
+    panel.hidden = true;
+    deferredPrompt = null;
+  });
+})();
+</script>
+    
+</body>
+</html>
