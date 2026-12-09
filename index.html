@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dahmounitest</title>
+  <title>Dahmouni</title>
   
   <!-- Chargement de la police Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -150,7 +150,7 @@
       color: #ffffff;
       text-shadow: 0 2px 12px rgba(0,0,0,0.9);
       line-height: 1.3;
-      word-break: break-word;
+      white-space: nowrap;
       max-width: 100%;
       padding-left: 0.25rem;
       font-family: 'Cairo', sans-serif;
@@ -214,83 +214,6 @@
     }
 /*#FIN:css:.posts-card_.signature_.signature-text*/
 /*#BLOC:css:.video-card*/
-    /* Carte Vidéo (ratio 16:9) */
-    .video-card {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 1.25rem;
-      overflow: hidden;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      background-color: #0a0a0a;
-    }
-    .video-card .video-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-    }
-    .video-card .overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 35%, transparent 60%);
-      z-index: 2;
-      pointer-events: none;
-    }
-    .video-card .content {
-      position: absolute;
-      bottom: 3.6rem;
-      left: 0;
-      right: 0;
-      padding: 0 0.75rem;
-      z-index: 3;
-      text-align: right;
-      direction: rtl;
-      font-family: 'Cairo', sans-serif;
-    }
-    .video-card .content .main-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: #ffffff;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.9);
-      line-height: 1.3;
-      word-break: break-word;
-    }
-    .video-card .content .sub-title {
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: #d4af37;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
-      margin-top: 0.1rem;
-      word-break: break-word;
-    }
-    .video-card .signature {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 4;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0.05rem 0 0.5rem;
-      border-top: 1px solid rgba(212, 175, 55, 0.25);
-      background: rgba(0,0,0,0.35);
-    }
-    .video-card .signature img {
-      height: 22px;
-      width: auto;
-      object-fit: contain;
-      margin-bottom: -0.2rem;
-    }
-    .video-card .signature span {
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.5rem;
-      color: #d4af37;
-      font-weight: 600;
-    }
     .video-loader-bar {
       width: 100%;
       height: 6px;
@@ -349,10 +272,10 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#000000">
   <link rel="apple-touch-icon" href="icon.png">
-<meta property="og:title" content="Dahmounitest">
-<meta name="twitter:title" content="Dahmounitest">
-<meta name="application-name" content="Dahmounitest">
-<meta name="apple-mobile-web-app-title" content="Dahmounitest">
+<meta property="og:title" content="Dahmouni">
+<meta name="twitter:title" content="Dahmouni">
+<meta name="application-name" content="Dahmouni">
+<meta name="apple-mobile-web-app-title" content="Dahmouni">
 <meta name="description" content="Ville de dahmouni">
 <meta property="og:description" content="Ville de dahmouni">
 <meta name="twitter:description" content="Ville de dahmouni">
@@ -624,21 +547,12 @@
     </div>
     <h1 class="text-base font-semibold text-zinc-400">Dahmouni Vidéo</h1>
 
-    <!-- Aperçu en direct (carte 16:9) -->
+    <!-- Aperçu identique au rendu final (même fonction de dessin que l'export) -->
     <div class="w-full max-w-[320px] p-1 bg-zinc-900 rounded-3xl border border-zinc-800">
-      <div id="videoCard" class="video-card">
-        <video id="videoBgPreview" class="video-bg hidden" muted loop playsinline></video>
-        <div class="overlay"></div>
-        <div class="content">
-          <div id="videoMainTitle" class="main-title">عنوان رئيسي</div>
-          <div id="videoSubTitle" class="sub-title">نص فرعي</div>
-        </div>
-        <div class="signature">
-          <img id="videoLogoPreview" crossorigin="anonymous" src="https://i.ibb.co/cpsG8Zw/1000125126-remove-bg-io.png" alt="Logo">
-          <span>الصفحة الرسمية لمدينة الدحموني</span>
-        </div>
-      </div>
+      <canvas id="videoPreviewCanvas" class="w-full block rounded-2xl bg-black" style="cursor:pointer;"></canvas>
     </div>
+    <p class="text-[11px] text-zinc-500 text-center" style="margin-top:-0.75rem;">Aperçu identique au rendu final · touchez pour pause / lecture</p>
+    <video id="videoBgPreview" muted loop playsinline style="position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none;"></video>
 
     <!-- Contrôles Vidéo -->
     <div class="w-full max-w-[320px] bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-xl">
@@ -776,6 +690,7 @@
       adminDashboard.style.display = 'none';
       decesModule.style.display = 'none';
       postsModule.style.display = 'flex';
+      fitPostsTitle();
     }
 /*#FIN:fn:showPosts*/
 /*#BLOC:code:adminToggleBtn.addEventListene*/
@@ -918,13 +833,49 @@
 
       const rect = card.getBoundingClientRect();
       const scale = Math.min(8, targetWidth / rect.width);
-      const canvas = await html2canvas(card, {
-        scale: scale,
-        useCORS: true,
-        backgroundColor: bg,
-        logging: false,
-        imageTimeout: 20000
+
+      // html2canvas ignore object-fit: cover (l'image serait étirée).
+      // On pré-découpe donc chaque image "cover" à la bonne proportion.
+      const covered = [];
+      imgs.forEach((img, i) => {
+        if (getComputedStyle(img).objectFit !== 'cover' || !img.naturalWidth) return;
+        const r = img.getBoundingClientRect();
+        const cw = Math.round(r.width * scale);
+        const ch = Math.round(r.height * scale);
+        const k = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+        const sw = cw / k;
+        const sh = ch / k;
+        const c = document.createElement('canvas');
+        c.width = cw;
+        c.height = ch;
+        const cx = c.getContext('2d');
+        cx.imageSmoothingQuality = 'high';
+        cx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, cw, ch);
+        img.setAttribute('data-export-id', i);
+        covered.push({ id: String(i), url: c.toDataURL('image/jpeg', 0.95) });
       });
+
+      let canvas;
+      try {
+        canvas = await html2canvas(card, {
+          scale: scale,
+          useCORS: true,
+          backgroundColor: bg,
+          logging: false,
+          imageTimeout: 20000,
+          onclone: (doc) => {
+            covered.forEach(item => {
+              const el = doc.querySelector(`[data-export-id="${item.id}"]`);
+              if (el) {
+                el.src = item.url;
+                el.style.objectFit = 'fill';
+              }
+            });
+          }
+        });
+      } finally {
+        imgs.forEach(img => img.removeAttribute('data-export-id'));
+      }
       // Blob au lieu de dataURL : fiable sur mobile pour les grandes images
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
       if (!blob) throw new Error('Image vide');
@@ -988,9 +939,21 @@
     });
 /*#FIN:code:postsImageUploader.addEventLis*/
 /*#BLOC:code:postsMainTitleInput.addEventLi*/
+    // Titre sur une seule ligne : la taille diminue jusqu'à ce que tout tienne
+    function fitPostsTitle() {
+      postsMainTitle.style.fontSize = '';
+      const avail = postsMainTitle.clientWidth;
+      const need = postsMainTitle.scrollWidth;
+      if (avail <= 0 || need <= avail) return;
+      const base = parseFloat(getComputedStyle(postsMainTitle).fontSize);
+      postsMainTitle.style.fontSize = Math.max(6, base * avail / need) + 'px';
+    }
+    document.fonts.ready.then(fitPostsTitle);
     postsMainTitleInput.addEventListener('input', function() {
       const val = this.value.trim();
       postsMainTitle.textContent = val !== '' ? val : 'عنوان رئيسي';
+      document.fonts.load('800 16px Cairo', val || 'ع').then(fitPostsTitle).catch(fitPostsTitle);
+      fitPostsTitle();
     });
 /*#FIN:code:postsMainTitleInput.addEventLi*/
 /*#BLOC:code:postsSubTitleInput.addEventLis*/
@@ -1002,6 +965,7 @@
 /*#BLOC:fn:exportPostsCard*/
     async function exportPostsCard() {
       try {
+        fitPostsTitle();
         await exportCardToPng(document.getElementById('postsCard'), 2400, 'dahmouni-post.png', '#0a0a0a');
       } catch (err) {
         console.error('Erreur export :', err);
@@ -1017,14 +981,12 @@
     const videoModule = document.getElementById('videoModule');
     const showVideoBtn = document.getElementById('showVideoBtn');
     const backFromVideo = document.getElementById('backFromVideo');
-    const videoCard = document.getElementById('videoCard');
+    const videoPreviewCanvas = document.getElementById('videoPreviewCanvas');
     const videoUploader = document.getElementById('videoUploader');
     const videoFileInfo = document.getElementById('videoFileInfo');
     const videoBgPreview = document.getElementById('videoBgPreview');
     const videoMainTitleInput = document.getElementById('videoMainTitleInput');
     const videoSubTitleInput = document.getElementById('videoSubTitleInput');
-    const videoMainTitle = document.getElementById('videoMainTitle');
-    const videoSubTitle = document.getElementById('videoSubTitle');
     const videoRenderBtn = document.getElementById('videoRenderBtn');
     const videoResultBox = document.getElementById('videoResultBox');
     const videoResultPreview = document.getElementById('videoResultPreview');
@@ -1046,6 +1008,8 @@
     let logoImg = null;            // logo prêt pour le canvas
     let logoPromise = null;
     let cancelRender = false;
+    let isRendering = false;
+    let previewUserPaused = false;
 
     showVideoBtn.addEventListener('click', showVideo);
     backFromVideo.addEventListener('click', showAdmin);
@@ -1088,26 +1052,21 @@
       if (!file) return;
       if (videoSourceUrl) URL.revokeObjectURL(videoSourceUrl);
       videoSourceUrl = URL.createObjectURL(file);
-      videoBgPreview.onloadedmetadata = () => {
-        const size = getOutputSize(videoBgPreview.videoWidth, videoBgPreview.videoHeight);
-        videoCard.style.aspectRatio = `${size.w} / ${size.h}`;
-      };
+      previewUserPaused = false;
+      videoBgPreview.onloadedmetadata = sizePreviewCanvas;
       videoBgPreview.src = videoSourceUrl;
-      videoBgPreview.classList.remove('hidden');
       videoBgPreview.play().catch(() => {});
       videoFileInfo.textContent = `${file.name} (${(file.size / 1048576).toFixed(1)} Mo)`;
       videoResultBox.style.display = 'none';
     });
 
-    videoMainTitleInput.addEventListener('input', function() {
-      const val = this.value.trim();
-      videoMainTitle.textContent = val !== '' ? val : 'عنوان رئيسي';
-    });
-
-    videoSubTitleInput.addEventListener('input', function() {
-      const val = this.value.trim();
-      videoSubTitle.textContent = val !== '' ? val : 'نص فرعي';
-    });
+    // L'aperçu relit les champs à chaque image ; on s'assure juste que la police est chargée
+    function warmFonts() {
+      document.fonts.load('800 96px Cairo', videoMainTitleInput.value || 'ع').catch(() => {});
+      document.fonts.load('500 52px Cairo', videoSubTitleInput.value || 'ع').catch(() => {});
+    }
+    videoMainTitleInput.addEventListener('input', warmFonts);
+    videoSubTitleInput.addEventListener('input', warmFonts);
 
     // Meilleur format disponible : MP4 uniquement s'il est réellement en H.264
     // (un MP4 sans codec précisé peut contenir du VP9, mal lu par iPhone/WhatsApp)
@@ -1177,12 +1136,14 @@
       ctx.shadowBlur = 0;
       ctx.fillStyle = '#000';
       ctx.fillRect(0, 0, W, H);
-      const vw = srcVideo.videoWidth || W;
-      const vh = srcVideo.videoHeight || H;
-      const scale = Math.max(W / vw, H / vh);
-      const dw = vw * scale;
-      const dh = vh * scale;
-      ctx.drawImage(srcVideo, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      if (srcVideo && srcVideo.videoWidth) {
+        const vw = srcVideo.videoWidth;
+        const vh = srcVideo.videoHeight;
+        const scale = Math.max(W / vw, H / vh);
+        const dw = vw * scale;
+        const dh = vh * scale;
+        ctx.drawImage(srcVideo, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      }
 
       // 2. Dégradé sombre en bas (comme la carte Posts)
       const grad = ctx.createLinearGradient(0, H, 0, H * 0.4);
@@ -1202,18 +1163,27 @@
       const barH = 140 * u;
       let y = H - barH - 48 * u;           // base de la dernière ligne
 
+      // Taille du titre calculée d'abord (une seule ligne) pour garder la hiérarchie titre > sous-titre
+      let tsize = 88 * u;
+      if (title) {
+        ctx.font = `800 ${tsize}px Cairo, sans-serif`;
+        const tw = ctx.measureText(title).width;
+        if (tw > maxW) tsize = Math.max(10, Math.floor(88 * u * maxW / tw));
+      }
+
       if (subtitle) {
-        const sub = fitText(ctx, subtitle, 500, 52 * u, 30 * u, maxW, 2);
+        const subMax = title ? Math.min(52 * u, tsize * 0.7) : 52 * u;
+        const sub = fitText(ctx, subtitle, 500, subMax, Math.min(30 * u, subMax), maxW, 2);
         const lh = sub.size * 1.25;
         ctx.fillStyle = GOLD;
         sub.lines.forEach((l, i) => ctx.fillText(l, W - margin, y - (sub.lines.length - 1 - i) * lh));
         y -= (sub.lines.length - 1) * lh + lh + 10 * u;
       }
       if (title) {
-        const tt = fitText(ctx, title, 800, 96 * u, 52 * u, maxW, 3);
-        const lh = tt.size * 1.2;
+        // Titre sur une seule ligne : la taille diminue jusqu'à ce que tout tienne
+        ctx.font = `800 ${tsize}px Cairo, sans-serif`;
         ctx.fillStyle = '#ffffff';
-        tt.lines.forEach((l, i) => ctx.fillText(l, W - margin, y - (tt.lines.length - 1 - i) * lh));
+        ctx.fillText(title, W - margin, y);
       }
 
       // Bandeau signature
@@ -1260,6 +1230,7 @@
       cancelRender = false;
       videoRenderBtn.disabled = true;
       videoResultBox.style.display = 'none';
+      isRendering = true;
       videoBgPreview.pause();
       videoLoaderLabel.textContent = 'Préparation…';
       setLoaderProgress(0);
@@ -1398,11 +1369,47 @@
         audioCtx.close().catch(() => {});
         videoLoader.style.display = 'none';
         videoRenderBtn.disabled = false;
-        videoBgPreview.play().catch(() => {});
+        isRendering = false;
       }
     }
 
     videoRenderBtn.addEventListener('click', renderVideo);
+
+    // ----- Aperçu : même fonction de dessin que le rendu, en résolution réduite -----
+    const PREVIEW_SCALE = 0.6;
+    const previewCtx = videoPreviewCanvas.getContext('2d');
+
+    function sizePreviewCanvas() {
+      const hasVideo = videoBgPreview.videoWidth > 0;
+      const size = hasVideo ? getOutputSize(videoBgPreview.videoWidth, videoBgPreview.videoHeight) : { w: 1920, h: 1080 };
+      videoPreviewCanvas.width = Math.round(size.w * PREVIEW_SCALE);
+      videoPreviewCanvas.height = Math.round(size.h * PREVIEW_SCALE);
+      previewCtx.imageSmoothingQuality = 'high';
+    }
+    sizePreviewCanvas();
+
+    videoPreviewCanvas.addEventListener('click', () => {
+      if (!videoBgPreview.src) return;
+      previewUserPaused = !previewUserPaused;
+      if (previewUserPaused) videoBgPreview.pause();
+      else videoBgPreview.play().catch(() => {});
+    });
+
+    function previewLoop() {
+      const visible = videoModule.style.display !== 'none';
+      if (!visible || isRendering) {
+        if (!videoBgPreview.paused) videoBgPreview.pause();
+      } else {
+        if (videoBgPreview.src && videoBgPreview.paused && !previewUserPaused) videoBgPreview.play().catch(() => {});
+        const d = videoBgPreview.duration;
+        const fade = isFinite(d) && d > 0 ? computeFade(videoBgPreview.currentTime, d) : 1;
+        drawVideoFrame(previewCtx, videoPreviewCanvas.width, videoPreviewCanvas.height,
+          videoBgPreview, videoMainTitleInput.value.trim(), videoSubTitleInput.value.trim(), fade);
+      }
+      requestAnimationFrame(previewLoop);
+    }
+    warmFonts();
+    previewLoop();
 </script>
 
   <!-- Service Worker -->
@@ -1416,6 +1423,7 @@
 <!-- mastercode:modules:start -->
 
 <style id="mastercode-signature-style">
+/*#BLOC:css-2*/
 #mastercode-signature{
   position:fixed;
   left:0;
@@ -1432,27 +1440,35 @@
   user-select:none;
   -webkit-user-select:none;
 }
+/*#FIN:css-2*/
 </style>
 <div id="mastercode-signature">Made by Laiche Brahim</div>
     
 
 <style id="mastercode-native-style">
+/*#BLOC:css:html*/
 html{
   touch-action:manipulation;
   overscroll-behavior:none;
 }
+/*#FIN:css:html*/
+/*#BLOC:css:body#2*/
 body{
   overscroll-behavior:none;
   -webkit-touch-callout:none;
   -webkit-user-select:none;
   user-select:none;
 }
+/*#FIN:css:body#2*/
+/*#BLOC:css:input,textarea,[contenteditable=_true_]*/
 input,textarea,[contenteditable="true"]{
   -webkit-user-select:text;
   user-select:text;
 }
+/*#FIN:css:input,textarea,[contenteditable=_true_]*/
 </style>
 <script>
+/*#BLOC:js-3*/
 (function(){
   document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, { passive:false });
   document.addEventListener('contextmenu', function(e){
@@ -1461,10 +1477,12 @@ input,textarea,[contenteditable="true"]{
     e.preventDefault();
   });
 })();
+/*#FIN:js-3*/
 </script>
     
 
 <script>
+/*#BLOC:js-4*/
 (function(){
   if(!('wakeLock' in navigator)) return;
   var lock = null;
@@ -1480,10 +1498,12 @@ input,textarea,[contenteditable="true"]{
   document.addEventListener('pointerdown', function(){ if(!lock) acquire(); }, { once:true });
   acquire();
 })();
+/*#FIN:js-4*/
 </script>
     
 
 <style id="mastercode-update-style">
+/*#BLOC:css:#mastercode-update*/
 #mastercode-update{
   position:fixed;
   top:calc(44px + env(safe-area-inset-top, 0px));
@@ -1503,9 +1523,13 @@ input,textarea,[contenteditable="true"]{
   font:600 11px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   transition:transform .3s ease;
 }
+/*#FIN:css:#mastercode-update*/
+/*#BLOC:css:#mastercode-update.show*/
 #mastercode-update.show{
   transform:translate(-50%,0);
 }
+/*#FIN:css:#mastercode-update.show*/
+/*#BLOC:css:#mastercode-update_button*/
 #mastercode-update button{
   border:0;
   border-radius:999px;
@@ -1516,12 +1540,14 @@ input,textarea,[contenteditable="true"]{
   letter-spacing:.05em;
   cursor:pointer;
 }
+/*#FIN:css:#mastercode-update_button*/
 </style>
 <div id="mastercode-update">
   <span>Nouvelle version disponible</span>
   <button type="button" id="mastercode-update-btn">RECHARGER</button>
 </div>
 <script>
+/*#BLOC:js-5*/
 (function(){
   if(!('serviceWorker' in navigator)) return;
   var el = document.getElementById('mastercode-update');
@@ -1574,10 +1600,12 @@ input,textarea,[contenteditable="true"]{
   });
   btn.addEventListener('click', function(){ location.reload(); });
 })();
+/*#FIN:js-5*/
 </script>
     
 
 <script>
+/*#BLOC:js-6*/
 (function(){
   if(!navigator.vibrate) return;
   document.addEventListener('click', function(e){
@@ -1585,10 +1613,12 @@ input,textarea,[contenteditable="true"]{
     if(t) navigator.vibrate(8);
   }, true);
 })();
+/*#FIN:js-6*/
 </script>
     
 
 <script>
+/*#BLOC:js-7*/
 (function(){
   var DARK = '#000000';
   var LIGHT = '#ffffff';
@@ -1605,10 +1635,12 @@ input,textarea,[contenteditable="true"]{
   apply();
   if(mq.addEventListener) mq.addEventListener('change', apply);
 })();
+/*#FIN:js-7*/
 </script>
     
 
 <style id="mastercode-install-style">
+/*#BLOC:css:#mastercode-install*/
 #mastercode-install{
   position:fixed;
   left:16px;
@@ -1620,10 +1652,14 @@ input,textarea,[contenteditable="true"]{
   margin:0 auto;
   font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
+/*#FIN:css:#mastercode-install*/
+/*#BLOC:css:#mastercode-install[hidden],_#mastercode-ins*/
 #mastercode-install[hidden],
 #mastercode-install-panel[hidden]{
   display:none!important;
 }
+/*#FIN:css:#mastercode-install[hidden],_#mastercode-ins*/
+/*#BLOC:css:#mastercode-install-button*/
 #mastercode-install-button{
   width:100%;
   min-height:54px;
@@ -1644,15 +1680,21 @@ input,textarea,[contenteditable="true"]{
   -webkit-tap-highlight-color:transparent;
   transition:transform .15s ease,filter .15s ease;
 }
+/*#FIN:css:#mastercode-install-button*/
+/*#BLOC:css:#mastercode-install-button:active*/
 #mastercode-install-button:active{
   transform:scale(.98);
   filter:brightness(.95);
 }
+/*#FIN:css:#mastercode-install-button:active*/
+/*#BLOC:css:#mastercode-install-button_svg*/
 #mastercode-install-button svg{
   width:21px;
   height:21px;
   flex-shrink:0;
 }
+/*#FIN:css:#mastercode-install-button_svg*/
+/*#BLOC:css:#mastercode-install-panel*/
 #mastercode-install-panel{
   margin-bottom:10px;
   padding:17px;
@@ -1664,6 +1706,8 @@ input,textarea,[contenteditable="true"]{
   backdrop-filter:blur(18px);
   -webkit-backdrop-filter:blur(18px);
 }
+/*#FIN:css:#mastercode-install-panel*/
+/*#BLOC:css:#mastercode-install-panel_.mc-install-title*/
 #mastercode-install-panel .mc-install-title{
   display:flex;
   align-items:center;
@@ -1674,6 +1718,8 @@ input,textarea,[contenteditable="true"]{
   font-size:14px;
   font-weight:850;
 }
+/*#FIN:css:#mastercode-install-panel_.mc-install-title*/
+/*#BLOC:css:#mastercode-install-panel_.mc-install-close*/
 #mastercode-install-panel .mc-install-close{
   width:30px;
   height:30px;
@@ -1684,6 +1730,8 @@ input,textarea,[contenteditable="true"]{
   font-size:19px;
   cursor:pointer;
 }
+/*#FIN:css:#mastercode-install-panel_.mc-install-close*/
+/*#BLOC:css:#mastercode-install-panel_.mc-install-step*/
 #mastercode-install-panel .mc-install-step{
   display:flex;
   align-items:flex-start;
@@ -1693,6 +1741,8 @@ input,textarea,[contenteditable="true"]{
   font-size:12px;
   line-height:1.55;
 }
+/*#FIN:css:#mastercode-install-panel_.mc-install-step*/
+/*#BLOC:css:#mastercode-install-panel_.mc-install-number*/
 #mastercode-install-panel .mc-install-number{
   width:25px;
   height:25px;
@@ -1706,9 +1756,13 @@ input,textarea,[contenteditable="true"]{
   font-size:11px;
   font-weight:900;
 }
+/*#FIN:css:#mastercode-install-panel_.mc-install-number*/
+/*#BLOC:css:#mastercode-install-panel_strong*/
 #mastercode-install-panel strong{
   color:#fff;
 }
+/*#FIN:css:#mastercode-install-panel_strong*/
+/*#BLOC:css:#mastercode-install-panel_.mc-install-note*/
 #mastercode-install-panel .mc-install-note{
   margin-top:13px;
   padding-top:11px;
@@ -1717,11 +1771,14 @@ input,textarea,[contenteditable="true"]{
   font-size:10px;
   line-height:1.5;
 }
+/*#FIN:css:#mastercode-install-panel_.mc-install-note*/
+/*#BLOC:css:@media(min-width:700px)*/
 @media(min-width:700px){
   #mastercode-install{
     bottom:24px;
   }
 }
+/*#FIN:css:@media(min-width:700px)*/
 </style>
 
 <div id="mastercode-install" hidden>
@@ -1755,6 +1812,7 @@ input,textarea,[contenteditable="true"]{
 </div>
 
 <script>
+/*#BLOC:js-8*/
 (function(){
   'use strict';
 
@@ -1823,6 +1881,7 @@ input,textarea,[contenteditable="true"]{
     deferredPrompt = null;
   });
 })();
+/*#FIN:js-8*/
 </script>
     
 </body>
